@@ -1,0 +1,514 @@
+/* Avarik chatbot widget: clean, soft messenger style. Uses the site's lime/black theme (dark default, light supported). */
+.avc {
+  --avc-bg: #131316;
+  --avc-bot: #232328;
+  --avc-field: #1d1d21;
+  --avc-text: rgba(255, 255, 255, 0.92);
+  --avc-muted: rgba(255, 255, 255, 0.58);
+  --avc-lime: #c6f432;
+  --avc-ink: #0b0b0c;
+  --avc-shadow: 0 30px 70px -20px rgba(0, 0, 0, 0.75);
+  position: fixed;
+  right: 24px;
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  z-index: 130;
+  font-family: var(--font-body, "Poppins", sans-serif);
+  font-size: 15px;
+  line-height: 1.5;
+}
+html[data-theme="light"] .avc {
+  --avc-bg: #ffffff;
+  --avc-bot: #f0f1f3;
+  --avc-field: #ffffff;
+  --avc-text: #17171a;
+  --avc-muted: rgba(11, 11, 12, 0.55);
+  --avc-shadow: 0 30px 70px -20px rgba(11, 11, 12, 0.35);
+}
+.avc *,
+.avc *::before,
+.avc *::after {
+  box-sizing: border-box;
+}
+.avc button {
+  font-family: inherit;
+  cursor: pointer;
+  border: 0;
+}
+.avc [hidden] {
+  display: none !important;
+}
+
+/* ---------- launcher ---------- */
+.avc-launcher {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: auto;
+  height: 62px;
+  min-width: 62px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: var(--avc-lime);
+  color: var(--avc-ink);
+  box-shadow: 0 14px 32px -8px rgba(198, 244, 50, 0.55), 0 2px 6px rgba(0, 0, 0, 0.25);
+  transition: transform 0.3s var(--ease, ease), box-shadow 0.3s;
+}
+.avc-launcher:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 20px 38px -8px rgba(198, 244, 50, 0.7), 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+.avc-launcher:focus-visible,
+.avc-close:focus-visible,
+.avc-chip:focus-visible,
+.avc-send:focus-visible,
+.avc-nudge button:focus-visible {
+  outline: 3px solid var(--avc-lime);
+  outline-offset: 3px;
+}
+.avc-launcher i {
+  font-size: 28px;
+  line-height: 1;
+}
+.avc-launcher::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--avc-lime);
+  z-index: -1;
+  animation: avc-pulse 2.6s 1s 3;
+}
+@keyframes avc-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+.avc-label {
+  max-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: max-width 0.4s var(--ease, ease), margin 0.4s;
+}
+.avc-launcher:hover .avc-label,
+.avc-launcher:focus-visible .avc-label {
+  max-width: 130px;
+  margin-left: 10px;
+}
+.avc-ic-close {
+  display: none;
+}
+.avc-open .avc-ic-open {
+  display: none;
+}
+.avc-open .avc-ic-close {
+  display: block;
+}
+.avc-open .avc-label {
+  display: none;
+}
+
+/* ---------- nudge bubble ---------- */
+.avc-nudge {
+  position: absolute;
+  right: 0;
+  bottom: 78px;
+  width: 270px;
+  display: flex;
+  align-items: flex-start;
+  background: var(--avc-bg);
+  color: var(--avc-text);
+  border-radius: 18px;
+  box-shadow: var(--avc-shadow);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.25s, transform 0.25s var(--ease, ease);
+}
+.avc-nudge.avc-show {
+  opacity: 1;
+  transform: none;
+}
+.avc-nudge button {
+  background: none;
+  color: inherit;
+}
+.avc-nudge-open {
+  flex: 1;
+  text-align: left;
+  padding: 14px 6px 14px 18px;
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+.avc-nudge-close {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  color: var(--avc-muted) !important;
+  font-size: 18px;
+}
+.avc-nudge-close:hover {
+  color: var(--avc-text) !important;
+}
+
+/* ---------- panel ---------- */
+.avc-panel {
+  position: absolute;
+  right: 0;
+  bottom: 78px;
+  width: 390px;
+  max-width: calc(100vw - 32px);
+  height: min(600px, calc(100vh - 200px));
+  min-height: 360px;
+  display: flex;
+  flex-direction: column;
+  background: var(--avc-bg);
+  color: var(--avc-text);
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: var(--avc-shadow);
+  opacity: 0;
+  transform: translateY(14px) scale(0.98);
+  transform-origin: bottom right;
+  pointer-events: none;
+  transition: opacity 0.22s, transform 0.28s var(--ease, ease);
+  outline: none;
+}
+.avc-open .avc-panel {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+/* header */
+.avc-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 10px 12px 18px;
+}
+.avc-avatar,
+.avc-ava {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--avc-lime);
+  color: var(--avc-ink);
+}
+.avc-avatar {
+  width: 44px;
+  height: 44px;
+  font-size: 24px;
+}
+.avc-title {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.avc-title strong {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.avc-title span {
+  font-size: 0.76rem;
+  color: var(--avc-muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.avc-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #2fd47a;
+  display: inline-block;
+}
+.avc-close {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  background: none;
+  color: var(--avc-muted);
+  font-size: 22px;
+  border-radius: 50%;
+}
+.avc-close:hover {
+  color: var(--avc-text);
+  background: var(--avc-bot);
+}
+
+/* messages */
+.avc-log {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px 18px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  scroll-behavior: smooth;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.avc-msg {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  animation: avc-in 0.28s var(--ease, ease) both;
+}
+.avc-user {
+  justify-content: flex-end;
+}
+.avc-ava {
+  width: 28px;
+  height: 28px;
+  font-size: 15px;
+}
+.avc-bubble {
+  max-width: 78%;
+  padding: 11px 15px;
+  font-size: 0.92rem;
+  border-radius: 16px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.avc-bot .avc-bubble {
+  background: var(--avc-bot);
+  color: var(--avc-text);
+  border-bottom-left-radius: 5px;
+}
+.avc-user .avc-bubble {
+  background: var(--avc-lime);
+  color: var(--avc-ink);
+  font-weight: 500;
+  border-bottom-right-radius: 5px;
+}
+.avc-bubble a {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.avc-bot .avc-bubble a {
+  color: var(--avc-lime);
+}
+html[data-theme="light"] .avc-bot .avc-bubble a {
+  color: #4b6600;
+}
+@keyframes avc-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* typing */
+.avc-typing .avc-bubble {
+  display: flex;
+  gap: 5px;
+  padding: 15px;
+}
+.avc-typing span:not(.avc-ava) {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--avc-muted);
+  animation: avc-bounce 1.1s infinite;
+}
+.avc-typing .avc-bubble span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.avc-typing .avc-bubble span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+@keyframes avc-bounce {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.45;
+  }
+  30% {
+    transform: translateY(-5px);
+    opacity: 1;
+  }
+}
+
+/* reply options: plain soft buttons, no outlines */
+.avc-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 4px 18px 12px;
+  max-height: 200px;
+  overflow-y: auto;
+}
+.avc-chips:empty {
+  display: none;
+}
+.avc-chip {
+  padding: 9px 15px;
+  background: var(--avc-bot);
+  color: var(--avc-text);
+  border-radius: 16px;
+  font-size: 0.86rem;
+  font-weight: 500;
+  transition: background 0.2s, color 0.2s;
+}
+.avc-chip:hover {
+  background: var(--avc-lime);
+  color: var(--avc-ink);
+}
+
+/* message field: rounded bar, text left, send icon right */
+.avc-form {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin: 4px 14px 8px;
+  padding: 0 6px 0 20px;
+  background: var(--avc-field);
+  border-radius: 999px;
+  box-shadow: 0 4px 22px -6px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(127, 127, 127, 0.12);
+}
+html[data-theme="light"] .avc-form {
+  box-shadow: 0 4px 22px -6px rgba(11, 11, 12, 0.22), 0 0 0 1px rgba(11, 11, 12, 0.05);
+}
+.avc-form:focus-within {
+  box-shadow: 0 4px 22px -6px rgba(0, 0, 0, 0.35), 0 0 0 2px var(--avc-lime);
+}
+.avc-input {
+  flex: 1;
+  min-width: 0;
+  height: 52px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  color: var(--avc-text);
+  font: inherit;
+  font-size: 16px; /* prevents iOS zoom on focus */
+}
+.avc-input::placeholder {
+  color: var(--avc-muted);
+}
+.avc-input:focus {
+  outline: none;
+}
+.avc-send {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: none;
+  color: #6f8f00;
+  font-size: 22px;
+  border-radius: 50%;
+  transition: background 0.2s, transform 0.2s;
+}
+.avc:not(.avc-light) .avc-send {
+  color: var(--avc-lime);
+}
+html[data-theme="light"] .avc-send {
+  color: #6f8f00;
+}
+.avc-send:hover {
+  background: color-mix(in srgb, var(--avc-lime) 22%, transparent);
+  transform: scale(1.06);
+}
+.avc-send:disabled {
+  opacity: 0.45;
+  cursor: progress;
+}
+.avc-hp {
+  position: absolute !important;
+  left: -9999px !important;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.avc-foot {
+  margin: 0;
+  padding: 2px 20px 14px;
+  font-size: 0.7rem;
+  text-align: center;
+  color: var(--avc-muted);
+}
+.avc-foot a {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.avc-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+/* paused state */
+.avc-paused .avc-form {
+  opacity: 0.55;
+}
+.avc-paused .avc-input {
+  cursor: not-allowed;
+}
+
+/* ---------- phones: full-screen sheet ---------- */
+@media (max-width: 520px) {
+  .avc {
+    right: 16px;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  }
+  .avc-launcher {
+    height: 58px;
+    min-width: 58px;
+  }
+  .avc-nudge {
+    width: min(270px, calc(100vw - 32px));
+    bottom: 72px;
+  }
+  .avc-panel {
+    position: fixed;
+    inset: auto 0 0 0;
+    width: 100%;
+    max-width: none;
+    height: var(--avc-vh, 100dvh);
+    max-height: 100dvh;
+    border-radius: 0;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    transform: translateY(24px);
+  }
+  .avc-open .avc-launcher {
+    display: none;
+  }
+  html.avc-lock,
+  html.avc-lock body {
+    overflow: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .avc *,
+  .avc *::before,
+  .avc *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .avc-log {
+    scroll-behavior: auto;
+  }
+}
