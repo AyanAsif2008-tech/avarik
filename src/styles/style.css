@@ -1267,13 +1267,18 @@ section {
   width: 44px;
   height: 44px;
   font-size: 23px;
-  
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
+
 .team-socials a:hover {
   color: var(--lime);
 }
 .team-socials {
-  gap: 15px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 /* ---------- FAQ ---------- */
@@ -1758,23 +1763,32 @@ html[data-theme="light"] .faq details:hover { background: var(--black-2); }
   gap: 8px;
   margin-top: 22px;
 }
+.socials {
+  display: flex;
+  gap: 12px;
+  margin-top: 22px;
+}
+
 .socials a {
   width: 42px;
   height: 42px;
-  border-radius: 0;
+  border-radius: 50%;
   display: grid;
   place-items: center;
-  /* border: 1px solid var(--line); */
+  border: 2px solid var(--line);
   font-size: 1rem;
   font-weight: 500;
   color: var(--muted);
-  transition: all 0.3s;
+  background: transparent;
+  transition: all 0.3s ease;
 }
+
 .socials a:hover {
-  /* background: var(--lime); */
+  background: var(--lime);
   border-color: var(--lime);
-  color: var(--lime);
+  color: #18181a;
   transform: translateY(-5px);
+  box-shadow: 0 5px 18px rgba(197, 255, 41, 0.2);
 }
 .footer h4 {
   color: var(--white);
