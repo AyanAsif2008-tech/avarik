@@ -5,7 +5,7 @@ import { Showcase, Cta, Faq } from '../components/Shared.jsx';
 import { useProjects, usePageMeta, useMainInit, delay } from '../components/hooks.js';
 import { initHero } from '../legacy/hero.js';
 
-const TECH = ['PHP', 'MySQL', 'JavaScript', 'HTML5', 'CSS3', 'REST APIs', 'Laravel', 'SEO'];
+const TECH = ['PHP', 'MySQL', 'JavaScript', 'React', 'Node.js', 'HTML5', 'CSS3', 'REST APIs', 'Laravel', 'SEO'];
 const SERVICES = [
   ['layout', 'Website Design', 'Modern, responsive interfaces designed around your brand and your customers, built to look stunning on every screen.'],
   ['code', 'Custom Development', 'Clean, secure PHP & MySQL development tailored to your exact business logic, with no bloated templates.'],
