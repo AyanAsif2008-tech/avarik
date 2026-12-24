@@ -1775,7 +1775,6 @@ html[data-theme="light"] .faq details:hover { background: var(--black-2); }
   border-radius: 50%;
   display: grid;
   place-items: center;
-  border: 2px solid var(--line);
   font-size: 1rem;
   font-weight: 500;
   color: var(--muted);
