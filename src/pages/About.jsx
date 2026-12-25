@@ -11,9 +11,9 @@ const VALUES = [
   ['shield', 'Integrity', 'Honest advice, fair pricing and no hidden surprises. Ever.'],
 ];
 const TEAM = [
-  { name: 'Ayan Asif', role: 'Full Stack Developer', image: '/assets/img/ayan.png', about: 'Building modern web applications with a focus on functionality, performance and seamless user experiences.', linkedin: 'https://www.linkedin.com/in/ayan-asif-55a475388', github: 'https://github.com/AyanAsif2008-tech', instagram: 'https://www.instagram.com/avarik.digital' },
-  { name: 'Ravi Kumar', role: 'UI/UX & Creative Designer', image: '/assets/img/ravi.jpeg', about: 'Creating modern, intuitive and visually engaging digital experiences with creativity and precision.', linkedin: 'https://www.linkedin.com/in/ravi-kumar-892058454/', github: 'https://github.com/ravikumar01-eng', instagram: 'https://www.instagram.com/avarik.digital' },
-  { name: 'Abdul Rafay', role: 'Marketing & Business Development', image: '/assets/img/rafay.jpg', about: 'Growing brand presence, connecting with clients and driving business growth through effective marketing.', linkedin: 'https://www.linkedin.com/in/abdul-rafay-35b8983a2/', github: '', instagram: 'https://www.instagram.com/avarik.digital' },
+  { name: 'Ayan Asif', role: 'Co-Founder & Lead Developer', image: '/assets/img/ayan.png', about: 'Building innovative digital solutions and scalable web applications with a focus on performance, functionality and user experience.', linkedin: 'https://www.linkedin.com/in/ayan-asif-55a475388', github: 'https://github.com/AyanAsif2008-tech', instagram: 'https://www.instagram.com/avarik.digital' },
+  { name: 'Ravi Kumar', role: 'Founder & Business Development Lead', image: '/assets/img/ravi.jpeg', about: 'Driving business growth through strategic partnerships, client relationships and innovative ideas that turn opportunities into success.', linkedin: 'https://www.linkedin.com/in/ravi-kumar-892058454/', github: 'https://github.com/ravikumar01-eng', instagram: 'https://www.instagram.com/avarik.digital' },
+  { name: 'Abdul Rafay', role: 'Co-Founder & Marketing Lead', image: '/assets/img/rafay.jpg', about: 'Strengthening brand identity, expanding market reach and creating effective marketing strategies to drive engagement and business growth.', linkedin: 'https://www.linkedin.com/in/abdul-rafay-35b8983a2/', github: '', instagram: 'https://www.instagram.com/avarik.digital' },
 ];
 
 const CARD_RESET = `

@@ -25,7 +25,7 @@ export default function Services() {
         <div className="container">
           <div className="section-head reveal">
             <p className="eyebrow">Our expertise</p>
-            <h2>Six ways we <em>move you forward</em></h2>
+            <h2>Seven ways we <em>move you forward</em></h2>
           </div>
           {SERVICES.map(([id, ic, title, desc, points], i) => (
             <div className="service-row reveal" id={id} key={id}>
